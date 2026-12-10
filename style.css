@@ -1,0 +1,90 @@
+:root{--bg:#fff8ea;--ink:#5b4a3f;--pink:#ffb7c9;--pinkd:#f48aa6;--blue:#cfe8ff;--yellow:#fff1b8;--mint:#d7f5d0;--card:#fffdf7;--pop:4px 4px 0 var(--ink)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:700;color:var(--ink);background:radial-gradient(rgba(91,74,63,.08) 1.5px,transparent 2px) 0 0/22px 22px,var(--bg);min-height:100vh}
+button{font:inherit;cursor:pointer;color:inherit}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 22px 4px;gap:12px;flex-wrap:wrap;background:var(--blue)}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Mochiy Pop One',sans-serif;font-size:28px}
+.logo img{width:54px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-4deg)}}
+.logo small{font-family:'M PLUS Rounded 1c';font-size:13px;opacity:.65;display:block}
+nav{display:flex;gap:8px}
+.navbtn,.pill,.chip,.tab,.lay,.frame,.stk{border:3px solid var(--ink);background:#fff;border-radius:16px;box-shadow:2px 2px 0 var(--ink);transition:transform .1s}
+.navbtn{padding:6px 16px;border-radius:99px}
+.navbtn.on,.tab.on,.pill.on{background:var(--pink)}
+.navbtn:active,.pill:active,.chip:active,.stk:active,.lay:active{transform:translate(2px,2px);box-shadow:none}
+.lights{height:20px;background:radial-gradient(circle at 50% 0,var(--blue) 14px,transparent 15px) 0 0/34px 20px repeat-x}
+main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:22px;padding:14px 20px 30px;max-width:1280px;margin:auto}
+.view{display:none}.view.on{display:grid}
+.stage-wrap,.panel{background:var(--card);border:3px solid var(--ink);border-radius:28px;box-shadow:var(--pop)}
+.stage-wrap{padding:16px;display:flex;flex-direction:column;align-items:center;gap:14px;min-height:420px}
+.tabs{display:flex;gap:8px;justify-content:center}
+.tab{padding:6px 18px;border-radius:99px}
+.cam{position:relative;width:min(100%,560px);aspect-ratio:var(--ratio,4/3);max-height:62vh;background:#3b302a;border-radius:24px;overflow:hidden;container-type:inline-size;border:4px solid var(--ink);box-shadow:var(--pop)}
+.cam video{width:100%;height:100%;object-fit:cover;display:block}
+.prop{position:absolute;transform:translate(-50%,-50%);line-height:1;pointer-events:none}
+.prop img{width:100%;display:block}
+.count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Mochiy Pop One';font-size:28cqw;color:#fff;-webkit-text-stroke:1.2cqw var(--ink);paint-order:stroke;pointer-events:none}
+.count.pop{animation:pop .9s ease-out}
+@keyframes pop{0%{transform:scale(1.5) rotate(-8deg);opacity:0}30%{opacity:1}100%{transform:scale(.85);opacity:.2}}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.flash.go{animation:fl .5s ease-out}
+@keyframes fl{0%{opacity:1}100%{opacity:0}}
+.dare{position:absolute;left:10px;right:10px;top:10px;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:8px 12px;text-align:center;font-size:clamp(14px,4cqw,22px);display:none}
+.badge{position:absolute;right:10px;bottom:10px;background:#fff;border:2px solid var(--ink);border-radius:99px;padding:2px 12px;font-size:14px}
+.msg{position:absolute;inset:0;background:var(--blue);display:none;align-items:center;justify-content:center;text-align:center;padding:24px;flex-direction:column;gap:12px}
+.msg img{width:110px}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.shutter{width:80px;height:80px;border-radius:50%;border:4px solid var(--ink);background:#fff;box-shadow:var(--pop);position:relative}
+.shutter::after{content:'';position:absolute;inset:8px;border-radius:50%;background:var(--pink);border:3px solid var(--ink);transition:.15s}
+.shutter:hover::after{inset:5px}.shutter.stop::after{inset:20px;border-radius:10px}
+.pill{padding:6px 14px;border-radius:99px}
+.tray{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.slot{width:64px;aspect-ratio:var(--ratio,4/3);border:3px dashed var(--ink);border-radius:12px;overflow:hidden;background:var(--yellow);padding:0}
+.slot canvas{width:100%;height:100%;object-fit:cover;display:block}
+.slot.cur{border-style:solid;background:var(--pink)}
+.slot span{font-size:12px;opacity:.6}
+#out{max-width:100%;max-height:68vh;width:auto;height:auto;border-radius:8px;border:3px solid var(--ink);box-shadow:var(--pop);touch-action:none;cursor:grab}
+#out.draw{cursor:crosshair}
+.panel{padding:16px;display:flex;flex-direction:column;gap:6px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;position:sticky;top:12px}
+.panel h3{margin:14px 0 6px;font-family:'Mochiy Pop One';font-weight:400;font-size:15px;display:flex;align-items:center;gap:6px}
+.panel h3::before{content:'';width:14px;height:14px;border-radius:50%;background:var(--pink);border:2px solid var(--ink)}
+.panel h3:first-child{margin-top:0}
+.row{display:flex;flex-wrap:wrap;gap:7px}
+.chip{padding:4px 11px;font-size:14px;border-radius:12px}
+.chip.on,.lay.on,.frame.on{background:var(--yellow);transform:translate(2px,2px);box-shadow:none}
+.lay{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;padding:6px;width:72px}
+.lay i{display:grid;gap:2px}.lay b{background:var(--blue);border:1.5px solid var(--ink);border-radius:3px}
+.frame{width:50px;padding:0;overflow:hidden;line-height:0;border-radius:10px}
+.frame canvas{width:100%;display:block}
+input[type=text]{width:100%;border:3px solid var(--ink);border-radius:14px;padding:8px 12px;font:inherit;background:#fff;color:var(--ink)}
+.big{border:3px solid var(--ink);border-radius:16px;padding:9px 14px;background:var(--pink);box-shadow:var(--pop);font-family:'Mochiy Pop One';font-weight:400;font-size:14px}
+.big.alt{background:var(--blue)}.big.dk{background:var(--mint)}.big.y{background:var(--yellow)}
+.big:active{transform:translate(4px,4px);box-shadow:none}
+.stk{font-size:26px;padding:2px 6px;line-height:1.2}
+.stk img{width:38px;display:block}
+.stk.tag{font-size:13px;padding:5px 10px;border-radius:99px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center}
+input[type=color]{width:36px;height:36px;border:3px solid var(--ink);border-radius:10px;padding:0;background:none}
+input[type=range]{accent-color:var(--pinkd)}
+.galwrap{grid-column:1/-1}
+.galwrap h2{font-family:'Mochiy Pop One';font-weight:400}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.gal img{width:100%;border-radius:8px;cursor:pointer;display:block}
+.galcard{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:8px;box-shadow:var(--pop)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);background:#fff;border:3px solid var(--ink);box-shadow:var(--pop);padding:10px 20px;border-radius:99px;transition:.3s;z-index:20}.toast.on{transform:translate(-50%,0)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:30}
+.hide{display:none!important}
+#printImg{display:none}
+@media print{body>*:not(#printImg){display:none!important}#printImg{display:block;width:100%;max-width:6in;margin:auto}}
+@media(max-width:900px){main{grid-template-columns:1fr;padding:12px}.panel{position:static;max-height:none}}
+.ic{width:20px;height:20px;vertical-align:-4px;margin-right:5px;display:inline-block;flex:none}
+.big .ic{width:22px;height:22px;background:#fff;border-radius:7px;padding:1px}
+.galwrap h2 .ic{width:30px;height:30px;vertical-align:-5px}
+[data-st] .ic:only-child{margin-right:0}
+.modal{position:fixed;inset:0;background:rgba(91,74,63,.45);display:none;align-items:center;justify-content:center;z-index:25;padding:16px}
+.modal.on{display:flex}
+.sheet{background:var(--card);border:3px solid var(--ink);border-radius:28px;box-shadow:var(--pop);padding:20px;max-width:420px;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;max-height:92vh;overflow:auto}
+.sheet h2{font-family:'Mochiy Pop One';font-weight:400;margin:0}
+.sheet p{margin:0;font-size:14px;opacity:.75}
+.sheet .mochiImg{width:76px}
+#donePreview{max-height:42vh;max-width:100%;border:3px solid var(--ink);border-radius:8px}

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mochi Booth – tiny cute photobooth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Mochiy+Pop+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo"><img class="mochiImg" data-mood="happy" alt=""><div>Mochi Booth</div></div>
+</header>
+<div class="lights"></div>
+
+<main id="viewBooth" class="view on">
+  <section class="stage-wrap">
+    <div class="tabs">
+      <button class="tab on" data-stage="shoot"><i data-icon="camera"></i>Shoot</button>
+      <button class="tab" data-stage="edit"><i data-icon="crayon"></i>Decorate</button>
+    </div>
+
+    <div id="shootStage" style="display:contents">
+      <div class="cam" id="cam">
+        <video id="video" autoplay playsinline muted></video>
+        <div id="props"></div>
+        <div class="dare" id="dare"></div>
+        <div class="count" id="count"></div>
+        <div class="flash" id="flash"></div>
+        <div class="badge" id="badge">0 / 4</div>
+        <div class="msg" id="camMsg">
+          <img class="mochiImg" data-mood="wow" alt="">
+          <div id="camMsgTxt">Allow camera access to start</div>
+          <button class="big" id="retryCam">Turn on camera</button>
+          <div style="opacity:.7;font-size:14px">…or use “Upload” below</div>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="pill" id="flipCam" title="Switch camera"><i data-icon="flip"></i>Flip</button>
+        <button class="pill on" id="mirror"><i data-icon="mirror"></i>Mirror</button>
+        <button class="shutter" id="shutter" title="Space"></button>
+        <button class="pill" id="uploadBtn"><i data-icon="picture"></i>Upload</button>
+        <input type="file" id="file" accept="image/*" multiple hidden>
+      </div>
+      <div class="controls">
+        <span style="opacity:.6">Timer</span>
+        <span class="row" id="timers"></span>
+      </div>
+      <div class="tray" id="tray"></div>
+    </div>
+
+    <div id="editStage" class="hide" style="display:none;flex-direction:column;align-items:center;gap:12px;width:100%">
+      <canvas id="out"></canvas>
+      <div class="tools">
+        <button class="pill on" id="mMove"><i data-icon="move"></i>Move stickers</button>
+        <button class="pill" id="mDraw"><i data-icon="crayon"></i>Doodle</button>
+        <input type="color" id="pen" value="#f48aa6" title="Crayon colour">
+        <input type="range" id="penSize" min="3" max="40" value="10" title="Crayon size">
+        <button class="pill" id="eraser"><i data-icon="eraser"></i>Eraser</button>
+        <button class="pill" id="undo"><i data-icon="undo"></i>Undo</button>
+        <button class="pill" id="clearDoodle">Clear doodles</button>
+      </div>
+      <div class="tools" id="selTools">
+        <button class="pill" data-st="bigger"><i data-icon="plus"></i>Bigger</button>
+        <button class="pill" data-st="smaller"><i data-icon="minus"></i>Smaller</button>
+        <button class="pill" data-st="rl"><i data-icon="rotl"></i></button>
+        <button class="pill" data-st="rr"><i data-icon="rotr"></i></button>
+        <button class="pill" data-st="del"><i data-icon="trash"></i>Remove</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <h3>Layout</h3><div class="row" id="layouts"></div>
+    <h3>Filter <span style="font-family:'M PLUS Rounded 1c';font-size:12px;opacity:.6">(change it later too)</span></h3><div class="row" id="filters"></div>
+    <h3>Live props</h3><div class="row" id="propChips"></div>
+    <h3>Make it fun</h3>
+    <div class="row">
+      <button class="chip" id="dareToggle"><i data-icon="drop"></i>Dare mode</button>
+      <button class="big alt" id="roulette"><i data-icon="dice"></i>Mood roulette</button>
+    </div>
+    <h3>Frame</h3><div class="row" id="frames"></div>
+    <h3>Words</h3>
+    <input type="text" id="caption" placeholder="Caption (optional)" maxlength="30" value="">
+    <input type="text" id="names" placeholder="Who's in it? (Mia · Ava · Zoe)" maxlength="40">
+    <div class="row"><button class="chip on" id="dateToggle"><i data-icon="calendar"></i>Date stamp</button></div>
+    <h3>Stickers</h3>
+    <div class="row" id="packs"></div>
+    <div class="row" id="stickers"></div>
+    <h3>All done?</h3>
+    <div class="row">
+      <button class="big alt" id="share"><i data-icon="share"></i>Share</button>
+      <button class="big dk" id="finish"><i data-icon="check"></i>I'm done!</button>
+      <button class="big y" id="print"><i data-icon="print"></i>Print</button>
+    </div>
+    <div class="row" style="margin-top:8px"><button class="chip" id="reset"><i data-icon="trash"></i>Start over</button></div>
+  </aside>
+</main>
+
+
+<div class="modal" id="doneModal">
+  <div class="sheet">
+    <img class="mochiImg" data-mood="love" alt="">
+    <h2>Save your strip?</h2>
+    <img id="donePreview" alt="Your finished photo strip">
+    <p id="saveHint">It only saves to your own device. Nothing gets uploaded anywhere.</p>
+    <div class="row" style="justify-content:center">
+      <button class="big" id="saveYes"><i data-icon="download"></i>Save to my device</button>
+      <button class="big y" id="saveNo">No thanks</button>
+    </div>
+    <button class="chip" id="keepEditing">Keep decorating</button>
+  </div>
+</div>
+<img id="printImg" alt="">
+<canvas id="confetti"></canvas>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
